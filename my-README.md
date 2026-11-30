@@ -58,4 +58,13 @@ Each time I return to this project:
 ```text
 cd ~/Programming/ESP8266/ESP8266_MQ-7
 source ~/esp/venv/bin/activate
+# Go to town!
+make menuconfig
+make flash
+make monitor
+```
+
+ChatGPT provided a note:
+
+> In menuconfig, verify Component config -> PHY -> vdd33_const is set to a value less than 255 (such as the default 33) so ADC_READ_TOUT_MODE reads the external TOUT pin rather than system VDD33.
 
