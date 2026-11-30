@@ -9,9 +9,9 @@ static const char *TAG = "MQ7";
 
 #define MQ7_CTRL_GPIO          4U
 #define MQ7_PWM_CHANNEL        0U
-#define MQ7_PWM_PERIOD_US      1000U      /* 1 kHz PWM period */
-#define MQ7_PWM_DUTY_SOLID_US  1000U      /* 100% duty for solid-on phase */
-#define MQ7_PWM_DUTY_LOW_US    300U       /* 30% duty for 90s PWM phase (adjust as needed) */
+#define MQ7_PWM_PERIOD_US      5000U      /* 1 kHz PWM period */
+#define MQ7_PWM_DUTY_SOLID_US  5000U      /* 100% duty for solid-on phase */
+#define MQ7_PWM_DUTY_LOW_US    1460U      /* 30% duty for 90s PWM phase (adjust as needed) */
 
 #define MQ7_SOLID_PHASE_MS     (60U * 1000U)
 #define MQ7_PWM_PHASE_MS       (90U * 1000U)
