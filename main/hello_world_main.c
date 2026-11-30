@@ -1,38 +1,39 @@
-/* Hello World Example
-
-   This example code is in the Public Domain (or CC0 licensed, at your option.)
-
-   Unless required by applicable law or agreed to in writing, this
-   software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
-   CONDITIONS OF ANY KIND, either express or implied.
-*/
 #include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_system.h"
-#include "esp_spi_flash.h"
+#include "esp_log.h"
+#include "driver/adc.h"
 
+static const char *TAG = "adc_test";
 
-void app_main()
+/* Set to 1.0f for a bare 0-1V TOUT pin, or 3.3f if your board has a 0-3.3V divider */
+#define ADC_FULL_SCALE_V 1.0f
+
+static void adc_sample_task(void *pvParameters)
 {
-    printf("Hello world!\n");
+    uint16_t raw = 0;
 
-    /* Print chip information */
-    esp_chip_info_t chip_info;
-    esp_chip_info(&chip_info);
-    printf("This is ESP8266 chip with %d CPU cores, WiFi, ",
-            chip_info.cores);
+    while (1) {
+        if (adc_read(&raw) == ESP_OK) {
+            float voltage = ((float)raw / 1023.0f) * ADC_FULL_SCALE_V;
+            ESP_LOGI(TAG, "raw: %u | est_voltage: %.3f V", raw, voltage);
+        } else {
+            ESP_LOGE(TAG, "adc_read failed");
+        }
 
-    printf("silicon revision %d, ", chip_info.revision);
-
-    printf("%dMB %s flash\n", spi_flash_get_chip_size() / (1024 * 1024),
-            (chip_info.features & CHIP_FEATURE_EMB_FLASH) ? "embedded" : "external");
-
-    for (int i = 10; i >= 0; i--) {
-        printf("Restarting in %d seconds...\n", i);
-        vTaskDelay(1000 / portTICK_PERIOD_MS);
+        vTaskDelay(pdMS_TO_TICKS(500));
     }
-    printf("Restarting now.\n");
-    fflush(stdout);
-    esp_restart();
+}
+
+void app_main(void)
+{
+    adc_config_t adc_config = {
+        .mode = ADC_READ_TOUT_MODE,
+        .clk_div = 8, /* ADC clock = 80 MHz / clk_div (valid range: 8 to 32) */
+    };
+
+    ESP_ERROR_CHECK(adc_init(&adc_config));
+
+    xTaskCreate(adc_sample_task, "adc_sample_task", 2048, NULL, 5, NULL);
 }
