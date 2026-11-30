@@ -10,6 +10,7 @@ Detailed description to come.
 
 ## Plan
 
+* 2026-11-30 Resistor divider adjusted and input calibrated.
 * 2026-11-29 Initial code structure and read an analog input. Report the values to the serial console.
 
 ## Status
@@ -68,6 +69,33 @@ make flash
 make monitor
 ```
 
+## test notes
+
+Analog input:
+A0 to ground: Reports 18-20
+A0 to resistor divider reading 0.46V reads 185-186
+
 ChatGPT provided a note:
 
 > In menuconfig, verify Component config -> PHY -> vdd33_const is set to a value less than 255 (such as the default 33) so ADC_READ_TOUT_MODE reads the external TOUT pin rather than system VDD33.
+
+Resistor divider is now a 10K and 15K. With 5.0V on the hign end, it produces 2.0V on the divider. ChatGPT provides the following comments on calibration:
+
+* At raw = 18: (18 - 18) * 2.806 = 0 mV
+* At raw = 730: (730 - 18) * 2.806 = 1997.87 mV (1997 mV as int)
+* At raw = 732: (732 - 18) * 2.806 = 2003.48 mV (2003 mV as int)
+
+Typical readings from the code are (grouund and 2.0V):
+
+```text
+I (6742) adc_test: raw: 18 | est: 0 mV
+I (7242) adc_test: raw: 19 | est: 2 mV
+I (7742) adc_test: raw: 19 | est: 2 mV
+I (8242) adc_test: raw: 19 | est: 2 mV
+I (8742) adc_test: raw: 19 | est: 2 mV
+I (9242) adc_test: raw: 732 | est: 2003 mV
+I (9742) adc_test: raw: 733 | est: 2006 mV
+I (10243) adc_test: raw: 734 | est: 2009 mV
+I (10743) adc_test: raw: 732 | est: 2003 mV
+I (11243) adc_test: raw: 732 | est: 2003 mV
+```

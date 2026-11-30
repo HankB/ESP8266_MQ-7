@@ -7,17 +7,19 @@
 
 static const char *TAG = "adc_test";
 
-/* Set to 1.0f for a bare 0-1V TOUT pin, or 3.3f if your board has a 0-3.3V divider */
-#define ADC_FULL_SCALE_V 1.0f
-
+/*  Example linear calibration from multimeter measurements:
+    Calibrated from 18 counts at 0 mV and ~730.7 counts at 2000 mV */
+    #define RAW_ZERO_OFFSET   18.0f
+    #define MV_PER_COUNT      2.806f
+    
 static void adc_sample_task(void *pvParameters)
 {
     uint16_t raw = 0;
 
     while (1) {
         if (adc_read(&raw) == ESP_OK) {
-            float voltage = ((float)raw / 1023.0f) * ADC_FULL_SCALE_V;
-            ESP_LOGI(TAG, "raw: %u | est_voltage: %.3f V", raw, voltage);
+            int mv = (int)(((float)raw - RAW_ZERO_OFFSET) * MV_PER_COUNT);
+            ESP_LOGI(TAG, "raw: %u | est: %d mV", raw, mv);
         } else {
             ESP_LOGE(TAG, "adc_read failed");
         }
