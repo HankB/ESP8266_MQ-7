@@ -12,6 +12,10 @@ Detailed description to come.
 
 * 2026-11-29 Initial code structure and read an analog input. Report the values to the serial console.
 
+## Status
+
+* 2026-11-29 process reads floating analog input at 20 (and reports to serial output.)
+
 ## Process
 
 `IDF_PATH` previously defined in my `.profile` (on Debian Linux.)
@@ -67,4 +71,3 @@ make monitor
 ChatGPT provided a note:
 
 > In menuconfig, verify Component config -> PHY -> vdd33_const is set to a value less than 255 (such as the default 33) so ADC_READ_TOUT_MODE reads the external TOUT pin rather than system VDD33.
-
