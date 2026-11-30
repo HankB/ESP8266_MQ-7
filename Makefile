@@ -3,7 +3,7 @@
 # project subdirectory.
 #
 
-PROJECT_NAME := hello-world
+PROJECT_NAME := ESP8266-MQ7
 
 include $(IDF_PATH)/make/project.mk
 
