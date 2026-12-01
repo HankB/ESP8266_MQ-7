@@ -10,11 +10,13 @@ Detailed description to come.
 
 ## Plan
 
-* 2026-11-30 Resistor divider adjusted and input calibrated.
+* 2026-11-30 Incorporate WiFi, MQTT and NTP in order to publish readings to an MQTT broker.
 * 2026-11-29 Initial code structure and read an analog input. Report the values to the serial console.
 
 ## Status
 
+* 2026-11-30 Connect to, drive and read from an actual MQ-7. Still reporting to the console only.
+* 2026-11-30 Resistor divider adjusted and input calibrated.
 * 2026-11-29 process reads floating analog input at 20 (and reports to serial output.)
 
 ## Process
